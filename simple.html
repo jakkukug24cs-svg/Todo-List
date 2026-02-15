@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="simple.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+</head>
+<body class="body">
+    <nav class="black">
+        <ul>  
+            <li><a href="">Simple To-Do list</a></li>           
+            <li class="man"><a  href=""><i class="ri-moon-line"></i></a></i></li>
+        </ul>
+    </nav>
+    <div id="fake"></div>
+    <div id="container">
+        <div class="list">
+            <input type="text" class="input" placeholder="Add tasks to be done">
+            <button class="button" onclick="fun()">Add Task</button>
+            <div class="para"></div>
+        </div>
+    </div>
+<script>
+    let x=document.querySelector(".black");
+    let y=document.querySelector(".body");
+    let z=document.querySelector(".man");
+    let a=document.querySelector(".button");
+    let b=document.querySelector(".input");
+    let c=document.querySelector(".para");
+    z.addEventListener("click",function(){
+        x.style.backgroundColor="black";
+        y.style.backgroundColor="black";
+        z.style.border="2px solid white";
+        x.style.border="2px solid white";
+    });
+    var arr=[];
+   function fun(){
+    var str=``;
+     if(b.value!=``){
+         arr.push(b.value);
+        
+         b.value=``;
+         
+     }
+     for(let i=0;i<arr.length;i++){
+      
+    str=str+`<p class="kran">${arr[i]}<button class="bunny" onclick="del(${i})">Delete</button></p>`;
+     }
+     c.innerHTML=str;
+    
+   }
+   function del(i){
+    arr.splice(i,1);
+    fun();
+   }
+
+</script>
+</body>
+</html>
